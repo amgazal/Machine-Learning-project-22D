@@ -6,6 +6,14 @@ Carine, Gazal, Nero, Samanvitha, Alayna
 
 [View the code](#project-pipeline) · <a href="https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app/" target="_blank" rel="noopener noreferrer">Try the app</a>
 
+**In short**
+
+- We trained three models to tell human tweets from AI-written ones. BERT got **92%** right, and the two simpler models **82%**.
+- **Then we looked closer, and the score was flattering us.** The Random Forest got 98% on one source and 76% on the other. It had partly learned to spot *election tweets*, because most of the AI tweets we had were about elections.
+- The lesson we took away: one accuracy number can hide what a model has really learned. Checking each source on its own is what showed it.
+
+This was a five-person team project for AI4ALL. Abdallah Gazal trained the Random Forest model.
+
 ---
 
 ## Project Overview
@@ -60,7 +68,7 @@ The model's top predictive feature was the literal string `https`, followed by e
 **Class balance by source dataset** — TweepFake is nearly 50/50 human vs. AI; ElectAI is heavily AI-skewed (2,866 human vs. 7,024 AI), which is the root cause of the topic-leakage finding above.
 
 <p align="center">
-  <img src="images/distribution.png" width="600" alt="Model comparison chart">
+  <img src="images/distribution.png" width="600" alt="Human and AI tweets in each source dataset">
 </p>
 
 **Model comparison** — Accuracy, Precision, Recall, and F1 across all three models, side by side.
@@ -69,10 +77,10 @@ The model's top predictive feature was the literal string `https`, followed by e
   <img src="images/model_comparison_chart.png" width="600" alt="Model comparison chart">
 </p>
 
-**Try it yourself** — an interactive [Streamlit app]([streamlit_app](https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app/)) lets you paste a tweet, pick a model, and get a live prediction with confidence score, or run batch predictions on a CSV.
+**Try it yourself** — an interactive [Streamlit app](https://machine-learning-project-22d-atu8bhkcttbebpd44xntd2.streamlit.app/) lets you paste a tweet, pick a model, and get a live prediction with confidence score, or run batch predictions on a CSV.
 
 <p align="center">
-  <img src="images/streamlit.png" width="600" alt="Model comparison chart">
+  <img src="images/streamlit.png" width="600" alt="The Streamlit app, with a box to paste a tweet into">
 </p>
 
 ---
